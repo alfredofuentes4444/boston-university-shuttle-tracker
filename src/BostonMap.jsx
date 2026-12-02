@@ -1,6 +1,9 @@
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 
+// Adding imports to connect other scripts and files
+import { getJsonData } from './BuTranslocApiFetcher.js'
+
 function BostonMap() {
     
     // We create the map!
