@@ -1,4 +1,4 @@
-async function getJsonData() {
+export async function getJsonData() {
     // We added BU Transloc api link
     const url = 'https://bu.transloc.com/Services/JSONPRelay.svc/GetMapVehiclePoints';
 
@@ -12,13 +12,12 @@ async function getJsonData() {
 
     const data = await response.json();
     
-    // We then output the organized Javascript data
-    console.log(data);
+    // We then output and export the organized Javascript data
+    return (data);
     }
     
     catch (error) {
-    console.error('Failed to fetch JSON:', error);
+        console.error('Failed to fetch JSON:', error);
+        return [];
     }
 }
-
-getJsonData();
