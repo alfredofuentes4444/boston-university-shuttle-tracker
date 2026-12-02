@@ -1,11 +1,20 @@
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
+import { useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 
 // Adding imports to connect other scripts and files
 import { getJsonData } from './BuTranslocApiFetcher.js'
 
 function BostonMap() {
+    // We initialize our state with an empty array!
+    const [buses, setBuses] = useState([])
     
+    // We retrieve and update our bus data
+    async function updateBuses() {
+        const data = await getJsonData()
+        setBuses(data)
+    }
+
     // We create the map!
     return (
     <MapContainer
@@ -20,6 +29,17 @@ function BostonMap() {
         />
 
     </MapContainer>)
+    }
+
+function getBusLocations() {
+    // We retrieve the bus data from the BuTranslocApiFetcher.js
+    const [buses, setBuses] = useState([])
+
+    // We 
+    async function updateBuses() {
+        const data = await getJsonData()
+        setBuses(data)
+    }
 }
 
 export default BostonMap
