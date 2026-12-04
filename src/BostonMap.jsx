@@ -23,6 +23,16 @@ function BostonMap() {
     // We log the data into the console so we can see it
     console.log(buses)
 
+    // We create a marker grabbing Json data from the API
+    const markers = buses.map(function (bus) {
+        return (
+            <Marker key={bus.VehicleID} position={[bus.Latitude, bus.Longitude]}>
+                <Popup>{bus.Name}</Popup>
+            </Marker>
+        )
+    })
+
+
     // We create the map!
     return (
     <MapContainer
@@ -35,7 +45,9 @@ function BostonMap() {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
             url="https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=cb1_5e2u_1_5cbb1812a566e67e80b47cb7"
         />
-
+        
+        {/*Display the markers on the map*/}
+        {markers}
     </MapContainer>)
     }
 
