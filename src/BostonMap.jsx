@@ -33,7 +33,7 @@ function BostonMap() {
     })
 
 
-    // We create the map!
+    // We create and return the map!
     return (
     <MapContainer
         center={[42.3601, -71.0589]}
